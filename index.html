@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPSS Önlisans Çalışma Programı | 94 Net Hedefi</title>
+  <meta name="description" content="KPSS Önlisans sınavına yönelik detaylı ders ders konu konu çalışma programı. 94 net hedefi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">K</div>
+    <div class="logo-text">
+      <span class="logo-title">KPSS</span>
+      <span class="logo-sub">Önlisans · 94 Net</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" id="nav-dashboard" onclick="showSection('dashboard')">
+      <span class="nav-icon">🏠</span><span>Dashboard</span>
+    </a>
+    <a class="nav-item" id="nav-program" onclick="showSection('program')">
+      <span class="nav-icon">📅</span><span>Haftalık Program</span>
+    </a>
+
+    <div class="nav-group-label">DERSLER</div>
+
+    <a class="nav-item" id="nav-turkce" onclick="showSection('turkce')">
+      <span class="nav-icon" style="color:#3b82f6">📖</span><span>Türkçe</span>
+      <span class="nav-badge" style="background:#3b82f622;color:#3b82f6">30</span>
+    </a>
+    <a class="nav-item" id="nav-matematik" onclick="showSection('matematik')">
+      <span class="nav-icon" style="color:#8b5cf6">🔢</span><span>Matematik</span>
+      <span class="nav-badge" style="background:#8b5cf622;color:#8b5cf6">30</span>
+    </a>
+    <a class="nav-item" id="nav-tarih" onclick="showSection('tarih')">
+      <span class="nav-icon" style="color:#f59e0b">🏛️</span><span>Tarih</span>
+      <span class="nav-badge" style="background:#f59e0b22;color:#f59e0b">27</span>
+    </a>
+    <a class="nav-item" id="nav-cografya" onclick="showSection('cografya')">
+      <span class="nav-icon" style="color:#10b981">🗺️</span><span>Coğrafya</span>
+      <span class="nav-badge" style="background:#10b98122;color:#10b981">18</span>
+    </a>
+    <a class="nav-item" id="nav-vatandaslik" onclick="showSection('vatandaslik')">
+      <span class="nav-icon" style="color:#ec4899">⚖️</span><span>Vatandaşlık</span>
+      <span class="nav-badge" style="background:#ec489922;color:#ec4899">9</span>
+    </a>
+    <a class="nav-item" id="nav-guncel" onclick="showSection('guncel')">
+      <span class="nav-icon" style="color:#ef4444">🌍</span><span>Güncel Bilgiler</span>
+      <span class="nav-badge" style="background:#ef444422;color:#ef4444">6</span>
+    </a>
+
+    <div class="nav-group-label">ARAÇLAR</div>
+    <a class="nav-item" id="nav-analiz" onclick="showSection('analiz')">
+      <span class="nav-icon">📊</span><span>Geçmiş Yıl Analizi</span>
+    </a>
+    <a class="nav-item" id="nav-timer" onclick="showSection('timer')">
+      <span class="nav-icon">⏱️</span><span>Pomodoro Sayacı</span>
+    </a>
+    <a class="nav-item" id="nav-takip" onclick="showSection('takip')">
+      <span class="nav-icon">✅</span><span>Konu Takibi</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-progress">
+    <div class="sp-label">Genel İlerleme</div>
+    <div class="sp-bar"><div class="sp-fill" id="overallProgressBar" style="width:0%"></div></div>
+    <div class="sp-percent" id="overallProgressText">%0</div>
+  </div>
+</aside>
+
+<button class="hamburger" id="hamburger" onclick="toggleSidebar()">☰</button>
+
+<main class="main-content" id="mainContent">
+
+  <!-- ======== DASHBOARD ======== -->
+  <section class="section active" id="section-dashboard">
+    <div class="page-header">
+      <div>
+        <h1>Hoş Geldin! 👋</h1>
+        <p class="page-sub">KPSS Önlisans · 94 Net Hedefi · Günde 6 Saat</p>
+      </div>
+      <div class="date-badge" id="currentDate"></div>
+    </div>
+    <div class="cards-grid">
+      <div class="stat-card card-blue"><div class="sc-icon">🎯</div><div class="sc-info"><div class="sc-value">94</div><div class="sc-label">Net Hedefi</div></div></div>
+      <div class="stat-card card-green"><div class="sc-icon">⏰</div><div class="sc-info"><div class="sc-value">6</div><div class="sc-label">Saat / Gün</div></div></div>
+      <div class="stat-card card-purple"><div class="sc-icon">📝</div><div class="sc-info"><div class="sc-value">120</div><div class="sc-label">Toplam Soru</div></div></div>
+      <div class="stat-card card-orange"><div class="sc-icon">📆</div><div class="sc-info"><div class="sc-value" id="daysLeft">—</div><div class="sc-label">Kalan Gün</div></div></div>
+    </div>
+
+    <div class="section-block">
+      <h2 class="block-title">🎯 94 Net Dağılımı Hedefi</h2>
+      <div class="net-grid">
+        <div class="net-card" onclick="showSection('turkce')" style="cursor:pointer">
+          <div class="net-subject" style="color:#3b82f6">📖 Türkçe</div>
+          <div class="net-bar-wrap"><div class="net-bar" style="--pct:87%"><div class="net-fill" style="background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div></div><span class="net-val">26/30</span></div>
+          <div class="net-note">Paragraf %50 · Dil bilgisi %30 · Anlam %20</div>
+        </div>
+        <div class="net-card" onclick="showSection('matematik')" style="cursor:pointer">
+          <div class="net-subject" style="color:#8b5cf6">🔢 Matematik</div>
+          <div class="net-bar-wrap"><div class="net-bar" style="--pct:80%"><div class="net-fill" style="background:linear-gradient(90deg,#8b5cf6,#a78bfa)"></div></div><span class="net-val">24/30</span></div>
+          <div class="net-note">Problemler %47 · Sayısal mantık %20 · Geometri %13</div>
+        </div>
+        <div class="net-card" onclick="showSection('tarih')" style="cursor:pointer">
+          <div class="net-subject" style="color:#f59e0b">🏛️ Tarih</div>
+          <div class="net-bar-wrap"><div class="net-bar" style="--pct:78%"><div class="net-fill" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div><span class="net-val">21/27</span></div>
+          <div class="net-note">İnkılap %30 · Osmanlı %40 · İlk Türk %15</div>
+        </div>
+        <div class="net-card" onclick="showSection('cografya')" style="cursor:pointer">
+          <div class="net-subject" style="color:#10b981">🗺️ Coğrafya</div>
+          <div class="net-bar-wrap"><div class="net-bar" style="--pct:78%"><div class="net-fill" style="background:linear-gradient(90deg,#10b981,#34d399)"></div></div><span class="net-val">14/18</span></div>
+          <div class="net-note">Fiziki %40 · Beşeri %30 · Ekonomik %30</div>
+        </div>
+        <div class="net-card" onclick="showSection('vatandaslik')" style="cursor:pointer">
+          <div class="net-subject" style="color:#ec4899">⚖️ Vatandaşlık</div>
+          <div class="net-bar-wrap"><div class="net-bar" style="--pct:78%"><div class="net-fill" style="background:linear-gradient(90deg,#ec4899,#f472b6)"></div></div><span class="net-val">7/9</span></div>
+          <div class="net-note">Anayasa %40 · Hukuk %35 · Organlar %25</div>
+        </div>
+        <div class="net-card" onclick="showSection('guncel')" style="cursor:pointer">
+          <div class="net-subject" style="color:#ef4444">🌍 Güncel Bilgiler</div>
+          <div class="net-bar-wrap"><div class="net-bar" style="--pct:33%"><div class="net-fill" style="background:linear-gradient(90deg,#ef4444,#f87171)"></div></div><span class="net-val">2/6</span></div>
+          <div class="net-note">Günlük haber takibi yeterli</div>
+        </div>
+      </div>
+      <div class="net-total"><span>Toplam Hedef:</span><strong>94 / 120 net</strong></div>
+    </div>
+
+    <div class="section-block">
+      <h2 class="block-title">📅 Bugünün Programı</h2>
+      <div id="todaySchedule"></div>
+    </div>
+    <div class="motivation-box">
+      <div class="motivation-icon">💪</div>
+      <div class="motivation-text" id="motivationText">Yükleniyor...</div>
+    </div>
+  </section>
+
+  <!-- ======== HAFTALIK PROGRAM ======== -->
+  <section class="section" id="section-program">
+    <div class="page-header">
+      <div><h1>📅 Haftalık Çalışma Programı</h1><p class="page-sub">16 Hafta · 4 Aşama · Günde 6 Saat</p></div>
+    </div>
+    <div class="phase-tabs" id="phaseTabs">
+      <button class="phase-btn active" onclick="showPhase(1,this)">Aşama 1<br><small>1-4. Hafta</small></button>
+      <button class="phase-btn" onclick="showPhase(2,this)">Aşama 2<br><small>5-8. Hafta</small></button>
+      <button class="phase-btn" onclick="showPhase(3,this)">Aşama 3<br><small>9-12. Hafta</small></button>
+      <button class="phase-btn" onclick="showPhase(4,this)">Aşama 4<br><small>13-16. Hafta</small></button>
+    </div>
+    <div id="phaseContent"></div>
+    <div class="section-block" style="margin-top:2rem">
+      <h2 class="block-title">⏰ Günlük 6 Saatlik Blok Planı</h2>
+      <div class="time-blocks">
+        <div class="time-block tb-turkce"><div class="tb-time">09:00 – 10:30</div><div class="tb-subject">📖 Türkçe</div><div class="tb-duration">90 dk</div></div>
+        <div class="time-block tb-break"><div class="tb-time">10:30 – 10:45</div><div class="tb-subject">☕ Mola</div><div class="tb-duration">15 dk</div></div>
+        <div class="time-block tb-mat"><div class="tb-time">10:45 – 12:15</div><div class="tb-subject">🔢 Matematik</div><div class="tb-duration">90 dk</div></div>
+        <div class="time-block tb-break"><div class="tb-time">12:15 – 13:00</div><div class="tb-subject">🍽️ Öğle Molası</div><div class="tb-duration">45 dk</div></div>
+        <div class="time-block tb-tarih"><div class="tb-time">13:00 – 14:00</div><div class="tb-subject">🏛️ Tarih</div><div class="tb-duration">60 dk</div></div>
+        <div class="time-block tb-cografya"><div class="tb-time">14:00 – 14:45</div><div class="tb-subject">🗺️ Coğrafya</div><div class="tb-duration">45 dk</div></div>
+        <div class="time-block tb-break"><div class="tb-time">14:45 – 15:00</div><div class="tb-subject">☕ Mola</div><div class="tb-duration">15 dk</div></div>
+        <div class="time-block tb-vatan"><div class="tb-time">15:00 – 15:30</div><div class="tb-subject">⚖️ Vatandaşlık</div><div class="tb-duration">30 dk</div></div>
+        <div class="time-block tb-tekrar"><div class="tb-time">15:30 – 16:30</div><div class="tb-subject">🔄 Tekrar &amp; Soru Çözme</div><div class="tb-duration">60 dk</div></div>
+      </div>
+      <div class="total-time-badge">✅ Toplam: 6 Saat Çalışma</div>
+    </div>
+  </section>
+
+  <!-- ======== TÜRKÇE ======== -->
+  <section class="section" id="section-turkce">
+    <div class="page-header">
+      <div><h1>📖 Türkçe Müfredatı</h1><p class="page-sub">30 Soru · 90 dk/gün · Hedef: 26 net</p></div>
+      <div class="subject-badge" style="background:#3b82f622;border-color:#3b82f6;color:#3b82f6">30 Soru</div>
+    </div>
+    <div id="turkceContent"></div>
+  </section>
+
+  <!-- ======== MATEMATİK ======== -->
+  <section class="section" id="section-matematik">
+    <div class="page-header">
+      <div><h1>🔢 Matematik Müfredatı</h1><p class="page-sub">30 Soru · 90 dk/gün · Hedef: 24 net</p></div>
+      <div class="subject-badge" style="background:#8b5cf622;border-color:#8b5cf6;color:#8b5cf6">30 Soru</div>
+    </div>
+    <div id="matematikContent"></div>
+  </section>
+
+  <!-- ======== TARİH ======== -->
+  <section class="section" id="section-tarih">
+    <div class="page-header">
+      <div><h1>🏛️ Tarih Müfredatı</h1><p class="page-sub">27 Soru · 60 dk/gün · Hedef: 21 net</p></div>
+      <div class="subject-badge" style="background:#f59e0b22;border-color:#f59e0b;color:#f59e0b">27 Soru</div>
+    </div>
+    <div id="tarihContent"></div>
+  </section>
+
+  <!-- ======== COĞRAFYA ======== -->
+  <section class="section" id="section-cografya">
+    <div class="page-header">
+      <div><h1>🗺️ Coğrafya Müfredatı</h1><p class="page-sub">18 Soru · 45 dk/gün · Hedef: 14 net</p></div>
+      <div class="subject-badge" style="background:#10b98122;border-color:#10b981;color:#10b981">18 Soru</div>
+    </div>
+    <div id="cografyaContent"></div>
+  </section>
+
+  <!-- ======== VATANDAŞLIK ======== -->
+  <section class="section" id="section-vatandaslik">
+    <div class="page-header">
+      <div><h1>⚖️ Vatandaşlık Müfredatı</h1><p class="page-sub">9 Soru · 30 dk/gün · Hedef: 7 net</p></div>
+      <div class="subject-badge" style="background:#ec489922;border-color:#ec4899;color:#ec4899">9 Soru</div>
+    </div>
+    <div id="vatandaslikContent"></div>
+  </section>
+
+  <!-- ======== GÜNCEL BİLGİLER ======== -->
+  <section class="section" id="section-guncel">
+    <div class="page-header">
+      <div><h1>🌍 Güncel Bilgiler Müfredatı</h1><p class="page-sub">6 Soru · Haber takibi · Hedef: 2-4 net</p></div>
+      <div class="subject-badge" style="background:#ef444422;border-color:#ef4444;color:#ef4444">6 Soru</div>
+    </div>
+    <div id="guncelContent"></div>
+  </section>
+
+  <!-- ======== ANALİZ ======== -->
+  <section class="section" id="section-analiz">
+    <div class="page-header">
+      <div><h1>📊 Geçmiş Yıl Analizi</h1><p class="page-sub">Soru dağılımı trendleri · 2018–2024</p></div>
+    </div>
+    <div id="analizContent"></div>
+  </section>
+
+  <!-- ======== SAYAÇ ======== -->
+  <section class="section" id="section-timer">
+    <div class="page-header">
+      <div><h1>⏱️ Pomodoro Çalışma Sayacı</h1><p class="page-sub">25 dk çalış · 5 dk dinlen · Odaklan!</p></div>
+    </div>
+    <div class="timer-container">
+      <div class="timer-mode-tabs">
+        <button class="timer-mode-btn active" onclick="setTimerMode('pomodoro',this)">🍅 Pomodoro (25dk)</button>
+        <button class="timer-mode-btn" onclick="setTimerMode('short',this)">☕ Kısa Mola (5dk)</button>
+        <button class="timer-mode-btn" onclick="setTimerMode('long',this)">🛋️ Uzun Mola (15dk)</button>
+        <button class="timer-mode-btn" onclick="setTimerMode('custom',this)">⚙️ Özel</button>
+      </div>
+      <div id="customTimerInput" style="display:none" class="custom-timer-input">
+        <label>Dakika: <input type="number" id="customMinutes" min="1" max="120" value="45"/></label>
+        <button onclick="applyCustomTimer()">Uygula</button>
+      </div>
+      <div class="timer-circle-wrap">
+        <svg class="timer-svg" viewBox="0 0 220 220">
+          <circle class="timer-bg-circle" cx="110" cy="110" r="100"/>
+          <circle class="timer-progress-circle" id="timerProgressCircle" cx="110" cy="110" r="100" stroke-dasharray="628.318" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-display">
+          <div class="timer-time" id="timerDisplay">25:00</div>
+          <div class="timer-label" id="timerLabel">Çalışma Zamanı</div>
+        </div>
+      </div>
+      <div class="timer-subject-select">
+        <label>Çalışılan Ders:</label>
+        <select id="timerSubject">
+          <option>Türkçe</option><option>Matematik</option><option>Tarih</option>
+          <option>Coğrafya</option><option>Vatandaşlık</option><option>Güncel Bilgiler</option><option>Tekrar</option>
+        </select>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-btn btn-start" id="timerStartBtn" onclick="toggleTimer()">▶ Başlat</button>
+        <button class="timer-btn btn-reset" onclick="resetTimer()">↺ Sıfırla</button>
+      </div>
+      <div class="timer-stats">
+        <div class="ts-item"><div class="ts-val" id="pomodoroCount">0</div><div class="ts-label">Pomodoro</div></div>
+        <div class="ts-item"><div class="ts-val" id="todayMinutes">0</div><div class="ts-label">Bugün (dk)</div></div>
+        <div class="ts-item"><div class="ts-val" id="totalMinutes">0</div><div class="ts-label">Toplam (dk)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== KONU TAKİBİ ======== -->
+  <section class="section" id="section-takip">
+    <div class="page-header">
+      <div><h1>✅ Konu Takibi</h1><p class="page-sub">Bitirdiğin konuları işaretle · İlerlemeni takip et</p></div>
+    </div>
+    <div id="takipContent"></div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
